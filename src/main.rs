@@ -6,7 +6,7 @@ use contenu::*;
 use maud::{DOCTYPE, Html, html};
 
 const SITE: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/site");
-const ICONE: &str = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%233d6076'/%3E%3Cpath d='M7 5v22M7 11h9v16M16 11h9v16' fill='none' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E";
+const ICONE: &str = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230d1117'/%3E%3Cpath d='M10 6v20M10 21c0-6 12-3 12-10' fill='none' stroke='%233fb950' stroke-width='3'/%3E%3Cg fill='%23e6edf3'%3E%3Ccircle cx='10' cy='7' r='3.5'/%3E%3Ccircle cx='10' cy='25' r='3.5'/%3E%3Ccircle cx='22' cy='10' r='3.5'/%3E%3C/g%3E%3C/svg%3E";
 
 fn main() -> std::io::Result<()> {
     std::fs::write(format!("{SITE}/index.html"), page().into_string())?;
@@ -28,21 +28,22 @@ fn page() -> Html {
                 meta name="viewport" content="width=device-width, initial-scale=1";
                 title { (TITRE) }
                 meta name="description" content=(DESCRIPTION);
-                meta name="theme-color" content="#3d6076";
+                meta name="theme-color" content="#0d1117";
                 link rel="icon" href=(ICONE);
-                link rel="preload" href="polices/b612-700.woff2" as="font" type="font/woff2" crossorigin;
+                link rel="preload" href="polices/inter.woff2" as="font" type="font/woff2" crossorigin;
                 link rel="stylesheet" href="style.css";
             }
             body {
                 main {
                     (accueil())
                     ul.branches { @for p in &PROJETS { (branche(p)) } }
-                    (section("En entreprise", postes()))
-                    (section("Ce que j’utilise", outils()))
-                    @for p in &PROJETS { (projet(p)) }
-                    (section("Ce qui revient d’un projet à l’autre", reperes()))
-                    (section("Formation", formation()))
-                    (contact())
+                    div.tronc {
+                        (section("Mon parcours", "git log --graph", parcours()))
+                        (section("Ce que j’utilise", "git branch -a", competences()))
+                        @for p in &PROJETS { (projet(p)) }
+                        (section("Ce qui revient d’un projet à l’autre", "git diff --stat", reperes()))
+                        (contact())
+                    }
                 }
                 footer {
                     p { (t(COLOPHON)) " " a href=(DEPOT) { "Voir le code de cette page" } "." }
@@ -55,12 +56,12 @@ fn page() -> Html {
 fn accueil() -> Html {
     html! {
         header.accueil {
-            p.nom { strong { (NOM) } " " span { (METIER) } }
-            h1 { (t(ACCROCHE)) }
-            div.situation {
-                p { (t(SITUATION)) br; (t(RECHERCHE.0)) " " strong { (t(RECHERCHE.1)) } "." }
-                (liens(true))
-            }
+            (reseau())
+            p.metier { (METIER) }
+            h1 { (NOM) }
+            p.accroche { (t(ACCROCHE)) }
+            p.situation { (t(SITUATION)) br; (t(RECHERCHE.0)) " " strong { (t(RECHERCHE.1)) } "." }
+            (liens(true))
             // `m2` et `tout` (style.css) masquent des blocs selon la durée cochée
             fieldset.temps {
                 legend { (t("Vous avez combien de temps~?")) }
@@ -68,6 +69,42 @@ fn accueil() -> Html {
                     label { input type="radio" name="temps" id=(id) checked[id == "t4"]; (t(duree)) }
                 }
             }
+        }
+    }
+}
+
+/// Les trois branches qui descendent du haut de l’écran jusqu’aux cartes des projets.
+fn reseau() -> Html {
+    let grand = [
+        (
+            "bleu",
+            "M1040-900V150a30 30 0 0 1-30 30H90a30 30 0 0 0-30 30V340",
+        ),
+        (
+            "violet",
+            "M1072-900V182a30 30 0 0 1-30 30H498a30 30 0 0 0-30 30V340",
+        ),
+        (
+            "jaune",
+            "M1104-900V214a30 30 0 0 1-30 30H906a30 30 0 0 0-30 30V340",
+        ),
+    ];
+    let petit = [
+        ("bleu", "M400 20H50a20 20 0 0 0-20 20V120"),
+        ("violet", "M400 38H68a20 20 0 0 0-20 20V120"),
+        ("jaune", "M400 56H86a20 20 0 0 0-20 20V120"),
+    ];
+    html! {
+        svg.reseau.large viewBox="0 60 1200 240" aria-hidden="true" {
+            @for (c, d) in grand { path class=(c) d=(d) pathLength="1" {} }
+            g.commits {
+                circle cx="1040" cy="60" r="11" {} circle cx="1072" cy="-60" r="11" {} circle cx="1104" cy="110" r="11" {}
+                circle cx="300" cy="180" r="11" {} circle cx="760" cy="212" r="11" {} circle cx="990" cy="244" r="11" {}
+            }
+        }
+        svg.reseau.etroit viewBox="0 0 350 100" aria-hidden="true" {
+            @for (c, d) in petit { path class=(c) d=(d) pathLength="1" {} }
+            g.commits { circle cx="250" cy="20" r="7" {} circle cx="180" cy="38" r="7" {} circle cx="300" cy="56" r="7" {} }
         }
     }
 }
@@ -86,11 +123,16 @@ fn adresse() -> Html {
 }
 
 fn titre(texte: &str) -> Html {
-    html! { h2.titre { span { (t(texte)) } } }
+    html! { h2.titre { (t(texte)) } }
 }
 
-fn section(nom: &str, corps: Html) -> Html {
-    html! { section.m2 { (titre(nom)) (corps) } }
+fn section(nom: &str, commande: &str, corps: Html) -> Html {
+    html! {
+        section.m2 {
+            div.entete { (titre(nom)) code aria-hidden="true" { "$ " (commande) } }
+            (corps)
+        }
+    }
 }
 
 fn image(i: &Image, differee: bool) -> Html {
@@ -104,17 +146,19 @@ fn ecran(i: &Image, differee: bool) -> Html {
     html! { div.ecran { (image(i, differee)) } }
 }
 
+fn icone(p: &Projet) -> Html {
+    html! { svg.icone viewBox="0 0 64 64" aria-hidden="true" { (Html::from_already_escaped_const(p.icone)) } }
+}
+
 fn branche(p: &Projet) -> Html {
     html! {
-        li {
-            p.suite { (p.suite) }
-            h2 { (t(p.nom)) " " span.voyant { (p.etat) } }
+        li class=(p.couleur) {
+            (icone(p))
+            div.nom { h2 { (t(p.nom)) } span.etat { (p.etat) } }
+            p.suite { "La main " (p.suite) }
             p { (p.resume) }
-            p { a href=(p.lien.1) { (t(p.lien.0)) } }
-            @match p.ecrans {
-                [seul] => (ecran(seul, false)),
-                plusieurs => div.duo { @for i in plusieurs { (ecran(i, false)) } },
-            }
+            a.bouton href=(p.lien.1) { (t(p.lien.0)) }
+            div.vitrine { @for i in p.ecrans { (ecran(i, false)) } }
         }
     }
 }
@@ -122,7 +166,7 @@ fn branche(p: &Projet) -> Html {
 fn projet(p: &Projet) -> Html {
     let [debut @ .., fin] = p.texte;
     html! {
-        section.projet.m2 {
+        section class={ "projet m2 " (p.couleur) } {
             (titre(p.titre))
             div.texte {
                 @for x in debut { p { (t(x)) } }
@@ -154,28 +198,33 @@ fn definitions(lignes: &[(&str, &str)]) -> Html {
     html! { @for (terme, valeur) in lignes { div { dt { (terme) } dd { (t(valeur)) } } } }
 }
 
-fn postes() -> Html {
+fn parcours() -> Html {
     html! {
-        div.postes {
-            @for p in POSTES {
-                article {
-                    h3 { (p.entreprise) }
-                    p.doux { (p.role) br; (t(p.dates)) }
-                    p { (p.texte) }
-                }
+        ol.formation {
+            @for (dates, diplome, ecole) in FORMATION {
+                li { h3 { (diplome) } p { (dates) } p { (ecole) } }
             }
         }
+        ol.postes {
+            @for p in POSTES {
+                li { h3 { (p.entreprise) } p { (p.role) } p { (t(p.dates)) } p.detail { (p.texte) } }
+            }
+        }
+        p.langues { (LANGUES.0) " : " (LANGUES.1) }
     }
 }
 
-fn outils() -> Html {
+fn competences() -> Html {
     html! {
-        div.outils {
-            @for o in OUTILS {
-                // --l : largeur du groupe, en colonnes sur 12
-                div style={ "--l: " (o.largeur) } {
-                    h3 { (o.titre) }
-                    ul class=[o.couleur] { @for nom in o.noms { li.voyant { (nom) } } }
+        p.legende { span.quotidien { "tous les jours chez Proges" } span.apprends { "j’apprends" } }
+        div.competences {
+            @for (domaine, couleur, noms) in COMPETENCES {
+                h3 class=(couleur) { (domaine) }
+                ul class=(couleur) {
+                    @for nom in noms {
+                        @let niveau = match nom.chars().last() { Some('*') => "quotidien", Some('?') => "apprends", _ => "" };
+                        li class=(niveau) { (nom.trim_end_matches(['*', '?'])) }
+                    }
                 }
             }
         }
@@ -186,20 +235,10 @@ fn reperes() -> Html {
     html! { div.reperes { @for (nom, texte) in REPERES { div { h3 { (nom) } p { (t(texte)) } } } } }
 }
 
-fn formation() -> Html {
-    html! {
-        dl.formation {
-            @for (dates, diplome, ecole) in FORMATION {
-                div { dt { (dates) } dd { strong { (diplome) } ", " (ecole) } }
-            }
-            (definitions(&[LANGUES]))
-        }
-    }
-}
-
 fn contact() -> Html {
     html! {
         section.contact {
+            p.pousser aria-hidden="true" { "$ git push origin la-suite" }
             (titre("Me joindre"))
             p.m2 { (DISPONIBILITE) }
             p.adresse { (adresse()) }

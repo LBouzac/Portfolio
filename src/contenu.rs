@@ -15,7 +15,7 @@ pub const LIENS: [(&str, &str); 2] = [
     ("GitHub", "https://github.com/LBouzac"),
 ];
 pub const DEPOT: &str = "https://github.com/LBouzac/Portfolio";
-pub const COLOPHON: &str = "Page fabriquée par un programme Rust, sans JavaScript, sans cookie et sans service extérieur. La police est la B612, conçue pour les écrans de cockpit avec l’ENAC et l’université de Toulouse. Les captures montrent des données de démonstration.";
+pub const COLOPHON: &str = "Page fabriquée par un programme Rust, sans JavaScript, sans cookie et sans service extérieur. Les captures montrent des données de démonstration.";
 
 pub struct Image {
     pub fichier: &'static str,
@@ -57,6 +57,10 @@ pub struct Projet {
     /// Fin de la phrase d’accueil.
     pub suite: &'static str,
     pub nom: &'static str,
+    /// Couleur de sa branche : une classe de style.css.
+    pub couleur: &'static str,
+    /// Dessin SVG, dans un carré de 64.
+    pub icone: &'static str,
     pub etat: &'static str,
     pub resume: &'static str,
     pub lien: (&'static str, &'static str),
@@ -73,6 +77,8 @@ pub static PROJETS: [Projet; 3] = [
     Projet {
         suite: "sur leur serveur",
         nom: "PVE~Hub",
+        couleur: "bleu",
+        icone: r##"<rect x="11" y="12" width="42" height="12" rx="4"/><rect x="11" y="26" width="42" height="12" rx="4"/><rect x="11" y="40" width="42" height="12" rx="4"/><g fill="#3fb950"><circle cx="18" cy="18" r="3"/><circle cx="18" cy="32" r="3"/><circle cx="18" cy="46" r="3"/></g>"##,
         etat: "Code ouvert",
         resume: "Gérer un serveur Proxmox depuis son téléphone. L’assistant IA propose, la personne valide.",
         lien: (
@@ -99,6 +105,8 @@ pub static PROJETS: [Projet; 3] = [
     Projet {
         suite: "sur leurs données",
         nom: "LOSINT",
+        couleur: "violet",
+        icone: r##"<circle cx="28" cy="28" r="14" fill="none" stroke="#e6edf3" stroke-width="6"/><path d="M39 39l12 12" stroke="#e6edf3" stroke-width="7" stroke-linecap="round"/><circle cx="28" cy="28" r="5" fill="#a371f7"/>"##,
         etat: "Code public",
         resume: "Retrouver ses informations personnelles exposées sur Internet, et suivre leur suppression.",
         lien: (
@@ -125,6 +133,8 @@ pub static PROJETS: [Projet; 3] = [
     Projet {
         suite: "sur la partie",
         nom: "Kermesse",
+        couleur: "jaune",
+        icone: r##"<path d="M10 28 32 10l22 18z" fill="#ff7b72"/><path d="M21 28 32 10l11 18z"/><rect x="14" y="28" width="36" height="24" rx="3" fill="#e3b341"/><circle cx="32" cy="40" r="7" fill="none" stroke="#0d1117" stroke-width="3"/><circle cx="32" cy="40" r="2"  fill="#0d1117"/>"##,
         etat: "En ligne",
         resume: "Une trentaine de jeux dans le navigateur. La télé affiche, les téléphones servent de manettes.",
         lien: ("Jouer sur kermesse.site", "https://kermesse.site"),
@@ -160,77 +170,43 @@ pub struct Poste {
     pub texte: &'static str,
 }
 
+/// Du plus ancien au plus récent.
 pub const POSTES: [Poste; 2] = [
-    Poste {
-        entreprise: "Proges, éditeur de logiciels",
-        role: "Développeur en alternance, Labège",
-        dates: "Depuis novembre~2024",
-        texte: "Je conçois et développe des fenêtres pour la prochaine version du logiciel, en C# et PostgreSQL. J’ai aussi mis en place des tests unitaires, refait plusieurs parties du site de l’entreprise et développé un CRM interne pour suivre clients et devis.",
-    },
     Poste {
         entreprise: "Anras, DIME Saint-Jean",
         role: "Développeur en alternance, Plaisance-du-Touch",
         dates: "De juillet~2023 à juillet~2024",
         texte: "J’ai développé un site de suivi des variations d’horaire, de la base de données aux e-mails de notification, en PHP, SQL et JavaScript. J’allais aussi installer et dépanner des logiciels sur les différents sites.",
     },
+    Poste {
+        entreprise: "Proges, éditeur de logiciels",
+        role: "Développeur en alternance, Labège",
+        dates: "Depuis novembre~2024",
+        texte: "Je conçois et développe des fenêtres pour la prochaine version du logiciel, en C# et PostgreSQL. J’ai aussi mis en place des tests unitaires, refait plusieurs parties du site de l’entreprise et développé un CRM interne pour suivre clients et devis.",
+    },
 ];
 
-pub struct Outils {
-    pub titre: &'static str,
-    pub largeur: u8,
-    pub couleur: Option<&'static str>,
-    pub noms: &'static [&'static str],
-}
-
-pub const OUTILS: [Outils; 5] = [
-    Outils {
-        titre: "Tous les jours chez Proges",
-        largeur: 3,
-        couleur: None,
-        noms: &["C#", "PostgreSQL"],
-    },
-    Outils {
-        titre: "Dans mes projets",
-        largeur: 9,
-        couleur: Some("blanc"),
-        noms: &[
-            "Python",
-            "JavaScript",
-            "HTML et CSS",
-            "Swift",
-            "Shell",
-            "Linux",
-            "Proxmox",
-            "Docker",
-            "GitHub Actions",
-        ],
-    },
-    Outils {
-        titre: "Vus en formation ou en alternance",
-        largeur: 6,
-        couleur: Some("blanc"),
-        noms: &[
-            "Java",
-            "Kotlin",
-            "PHP",
-            "Angular",
-            "TypeScript",
-            "MySQL",
-            "UML",
-        ],
-    },
-    Outils {
-        titre: "Pour aller plus vite",
-        largeur: 4,
-        couleur: Some("blanc"),
-        noms: &["Claude", "Claude Code", "Hermes Agent"],
-    },
-    Outils {
-        titre: "J’apprends",
-        largeur: 2,
-        couleur: Some("ambre"),
-        noms: &["Rust"],
-    },
+/// Une branche de compétences ; `*` après un nom : tous les jours chez Proges, `?` : en cours d’apprentissage.
+pub const COMPETENCES: [(&str, &str, &[&str]); 7] = [
+    (
+        "back-end",
+        "vert",
+        &["C#*", "Python", "Java", "PHP", "Rust?"],
+    ),
+    (
+        "front-end",
+        "bleu",
+        &["JavaScript", "HTML et CSS", "TypeScript", "Angular"],
+    ),
+    ("mobile", "orange", &["Swift", "Kotlin"]),
+    ("données", "jaune", &["PostgreSQL*", "MySQL"]),
+    ("conception", "turquoise", &["UML", "Tests unitaires"]),
+    (
+        "infra",
+        "violet",
+        &["Linux", "Proxmox", "Docker", "Shell", "GitHub Actions"],
+    ),
+    ("ia", "rouge", &["Claude", "Claude Code", "Hermes Agent"]),
 ];
 
 pub const REPERES: [(&str, &str); 4] = [
@@ -253,17 +229,17 @@ pub const REPERES: [(&str, &str); 4] = [
 ];
 
 pub const FORMATION: [(&str, &str, &str); 4] = [
-    ("2025 à 2027", "Master Informatique", "IPI Toulouse"),
-    ("2024 à 2025", "Bachelor CDAN", "IPI Toulouse"),
-    (
-        "2022 à 2024",
-        "BTS SIO option SLAM",
-        "Institut Limayrac, Toulouse",
-    ),
     (
         "2019 à 2022",
         "Bac pro Systèmes Numériques option RISC",
         "Lycée Jules Fil, Carcassonne",
     ),
+    (
+        "2022 à 2024",
+        "BTS SIO option SLAM",
+        "Institut Limayrac, Toulouse",
+    ),
+    ("2024 à 2025", "Bachelor CDAN", "IPI Toulouse"),
+    ("2025 à 2027", "Master Informatique", "IPI Toulouse"),
 ];
 pub const LANGUES: (&str, &str) = ("Langues", "Français natif, anglais B2, italien A1");
