@@ -29,6 +29,16 @@ fn page() -> Html {
                 title { (TITRE) }
                 meta name="description" content=(DESCRIPTION);
                 meta name="theme-color" content="#0d1117";
+                meta property="og:type" content="website";
+                meta property="og:locale" content="fr_FR";
+                meta property="og:url" content=(ADRESSE);
+                meta property="og:title" content=(TITRE);
+                meta property="og:description" content=(DESCRIPTION);
+                meta property="og:image" content={ (ADRESSE) "images/partage.png" };
+                meta property="og:image:width" content="1200";
+                meta property="og:image:height" content="630";
+                meta property="og:image:alt" content=(TITRE);
+                meta name="twitter:card" content="summary_large_image";
                 link rel="icon" href=(ICONE);
                 link rel="preload" href="polices/inter.woff2" as="font" type="font/woff2" crossorigin;
                 link rel="stylesheet" href="style.css";
@@ -157,7 +167,10 @@ fn branche(p: &Projet) -> Html {
             div.nom { h2 { (t(p.nom)) } span.etat { (p.etat) } }
             p.suite { "La main " (p.suite) }
             p { (p.resume) }
-            a.bouton href=(p.lien.1) { (t(p.lien.0)) }
+            div.actions {
+                a.bouton href=(p.lien.1) { (t(p.lien.0)) }
+                a.detail.m2 href={ "#" (p.ancre) } { (t(p.nom)) " en détail" }
+            }
             div.vitrine { @for i in p.ecrans { (ecran(i, false)) } }
         }
     }
@@ -166,7 +179,7 @@ fn branche(p: &Projet) -> Html {
 fn projet(p: &Projet) -> Html {
     let [debut @ .., fin] = p.texte;
     html! {
-        section class={ "projet m2 " (p.couleur) } {
+        section id=(p.ancre) class={ "projet m2 " (p.couleur) } {
             (titre(p.titre))
             div.texte {
                 @for x in debut { p { (t(x)) } }
@@ -198,16 +211,21 @@ fn definitions(lignes: &[(&str, &str)]) -> Html {
     html! { @for (terme, valeur) in lignes { div { dt { (terme) } dd { (t(valeur)) } } } }
 }
 
+/// Listes du plus ancien au plus récent : la dernière étape est celle en cours.
+fn etape(nom: &str, en_cours: bool) -> Html {
+    html! { h3 { (nom) @if en_cours { " " span.encours { "en cours" } } } }
+}
+
 fn parcours() -> Html {
     html! {
         ol.formation {
-            @for (dates, diplome, ecole) in FORMATION {
-                li { h3 { (diplome) } p { (dates) } p { (ecole) } }
+            @for (i, (dates, diplome, ecole)) in FORMATION.iter().enumerate() {
+                li { (etape(diplome, i + 1 == FORMATION.len())) p { (dates) } p { (ecole) } }
             }
         }
         ol.postes {
-            @for p in POSTES {
-                li { h3 { (p.entreprise) } p { (p.role) } p { (t(p.dates)) } p.detail { (p.texte) } }
+            @for (i, p) in POSTES.iter().enumerate() {
+                li { (etape(p.entreprise, i + 1 == POSTES.len())) p { (p.role) } p { (t(p.dates)) } p.detail { (p.texte) } }
             }
         }
         p.langues { (LANGUES.0) " : " (LANGUES.1) }
@@ -235,9 +253,23 @@ fn reperes() -> Html {
     html! { div.reperes { @for (nom, texte) in REPERES { div { h3 { (nom) } p { (t(texte)) } } } } }
 }
 
+/// Les trois branches rejoignent le tronc.
+fn fusion() -> Html {
+    html! {
+        svg.fusion viewBox="0 0 420 260" aria-hidden="true" {
+            path d="M430 40H300a40 40 0 0 0-40 40v10a40 40 0 0 1-40 40H60" {}
+            path d="M430 130H60" {}
+            path d="M430 220H300a40 40 0 0 1-40-40v-10a40 40 0 0 0-40-40" {}
+            circle cx="340" cy="40" r="13" {} circle cx="340" cy="130" r="13" {} circle cx="340" cy="220" r="13" {}
+            circle.tete cx="60" cy="130" r="26" {}
+        }
+    }
+}
+
 fn contact() -> Html {
     html! {
         section.contact {
+            (fusion())
             p.pousser aria-hidden="true" { "$ git push origin la-suite" }
             (titre("Me joindre"))
             p.m2 { (DISPONIBILITE) }
@@ -257,6 +289,7 @@ mod tests {
         let page = page().into_string();
         let cites: Vec<_> = page
             .split('"')
+            .map(|v| v.strip_prefix(ADRESSE).unwrap_or(v))
             .filter(|v| v.starts_with("images/") || v.starts_with("polices/") || *v == "style.css")
             .collect();
         assert!(cites.len() > 10);

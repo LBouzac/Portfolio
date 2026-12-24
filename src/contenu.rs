@@ -14,6 +14,8 @@ pub const LIENS: [(&str, &str); 2] = [
     ("LinkedIn", "https://www.linkedin.com/in/ludovic-bouzac/"),
     ("GitHub", "https://github.com/LBouzac"),
 ];
+/// Adresse de la page en ligne, pour l’aperçu des partages.
+pub const ADRESSE: &str = "https://lbouzac.github.io/Portfolio/";
 pub const DEPOT: &str = "https://github.com/LBouzac/Portfolio";
 pub const COLOPHON: &str = "Page fabriquée par un programme Rust, sans JavaScript, sans cookie et sans service extérieur. Les captures montrent des données de démonstration.";
 
@@ -59,6 +61,8 @@ pub struct Projet {
     pub nom: &'static str,
     /// Couleur de sa branche : une classe de style.css.
     pub couleur: &'static str,
+    /// Ancre de sa partie détaillée.
+    pub ancre: &'static str,
     /// Dessin SVG, dans un carré de 64.
     pub icone: &'static str,
     pub etat: &'static str,
@@ -78,6 +82,7 @@ pub static PROJETS: [Projet; 3] = [
         suite: "sur leur serveur",
         nom: "PVE~Hub",
         couleur: "bleu",
+        ancre: "pve-hub",
         icone: r##"<rect x="11" y="12" width="42" height="12" rx="4"/><rect x="11" y="26" width="42" height="12" rx="4"/><rect x="11" y="40" width="42" height="12" rx="4"/><g fill="#3fb950"><circle cx="18" cy="18" r="3"/><circle cx="18" cy="32" r="3"/><circle cx="18" cy="46" r="3"/></g>"##,
         etat: "Code ouvert",
         resume: "Gérer un serveur Proxmox depuis son téléphone. L’assistant IA propose, la personne valide.",
@@ -106,6 +111,7 @@ pub static PROJETS: [Projet; 3] = [
         suite: "sur leurs données",
         nom: "LOSINT",
         couleur: "violet",
+        ancre: "losint",
         icone: r##"<circle cx="28" cy="28" r="14" fill="none" stroke="#e6edf3" stroke-width="6"/><path d="M39 39l12 12" stroke="#e6edf3" stroke-width="7" stroke-linecap="round"/><circle cx="28" cy="28" r="5" fill="#a371f7"/>"##,
         etat: "Code public",
         resume: "Retrouver ses informations personnelles exposées sur Internet, et suivre leur suppression.",
@@ -134,6 +140,7 @@ pub static PROJETS: [Projet; 3] = [
         suite: "sur la partie",
         nom: "Kermesse",
         couleur: "jaune",
+        ancre: "kermesse",
         icone: r##"<path d="M10 28 32 10l22 18z" fill="#ff7b72"/><path d="M21 28 32 10l11 18z"/><rect x="14" y="28" width="36" height="24" rx="3" fill="#e3b341"/><circle cx="32" cy="40" r="7" fill="none" stroke="#0d1117" stroke-width="3"/><circle cx="32" cy="40" r="2"  fill="#0d1117"/>"##,
         etat: "En ligne",
         resume: "Une trentaine de jeux dans le navigateur. La télé affiche, les téléphones servent de manettes.",
