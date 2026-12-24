@@ -234,10 +234,22 @@ pub const OUTILS: [Outils; 5] = [
 ];
 
 pub const REPERES: [(&str, &str); 4] = [
-    ("La machine propose, la personne décide", "L’assistant intégré à PVE~Hub demande avant de lancer une commande, et LOSINT avant de suivre une nouvelle piste."),
-    ("Pas d’alerte pour rien", "La notification mensuelle de LOSINT ne part que s’il y a du nouveau. Dans PVE~Hub, éteindre une machine soi-même ne déclenche rien."),
-    ("Chez soi d’abord", "PVE~Hub et LOSINT s’installent sur son propre serveur. Kermesse n’appelle aucun service extérieur."),
-    ("Prévoir la panne et la sortie", "Si la migration de PVE~Hub échoue, l’ancien conteneur redémarre tout seul. La notice va jusqu’à la désinstallation, clé SSH comprise."),
+    (
+        "La machine propose, la personne décide",
+        "L’assistant intégré à PVE~Hub demande avant de lancer une commande, et LOSINT avant de suivre une nouvelle piste.",
+    ),
+    (
+        "Pas d’alerte pour rien",
+        "La notification mensuelle de LOSINT ne part que s’il y a du nouveau. Dans PVE~Hub, éteindre une machine soi-même ne déclenche rien.",
+    ),
+    (
+        "Chez soi d’abord",
+        "PVE~Hub et LOSINT s’installent sur son propre serveur. Kermesse n’appelle aucun service extérieur.",
+    ),
+    (
+        "Prévoir la panne et la sortie",
+        "Si la migration de PVE~Hub échoue, l’ancien conteneur redémarre tout seul. La notice va jusqu’à la désinstallation, clé SSH comprise.",
+    ),
 ];
 
 pub const FORMATION: [(&str, &str, &str); 4] = [
@@ -248,6 +260,10 @@ pub const FORMATION: [(&str, &str, &str); 4] = [
         "BTS SIO option SLAM",
         "Institut Limayrac, Toulouse",
     ),
-    ("2019 à 2022", "Bac pro Systèmes Numériques option RISC", "Lycée Jules Fil, Carcassonne"),
+    (
+        "2019 à 2022",
+        "Bac pro Systèmes Numériques option RISC",
+        "Lycée Jules Fil, Carcassonne",
+    ),
 ];
 pub const LANGUES: (&str, &str) = ("Langues", "Français natif, anglais B2, italien A1");
