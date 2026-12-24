@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ludovic Bouzac, développeur full-stack à Toulouse</title>
+<meta name="description" content="Développeur full-stack en alternance chez Proges et en Master Informatique à l’IPI Toulouse. Trois projets : PVE Hub, LOSINT et Kermesse.">
+<meta name="theme-color" content="#3d6076">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%233d6076'/%3E%3Cpath d='M7 5v22M7 11h9v16M16 11h9v16' fill='none' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preload" href="polices/b612-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+
+<header class="accueil">
+  <p class="nom"><strong>Ludovic Bouzac</strong> <span>Développeur full-stack à Toulouse</span></p>
+  <h1>Je fais des logiciels qui rendent la&nbsp;main à&nbsp;ceux&nbsp;qui s’en servent</h1>
+  <div class="situation">
+    <p>En alternance chez Proges, un éditeur de logiciels à Labège, et en Master Informatique à l’IPI Toulouse jusqu’en 2027.</p>
+    <ul class="liens">
+      <li><a href="mailto:bouzacludovic@gmail.com">bouzacludovic@gmail.com</a></li>
+      <li><a href="https://www.linkedin.com/in/ludovic-bouzac/">LinkedIn</a></li>
+      <li><a href="https://github.com/LBouzac">GitHub</a></li>
+    </ul>
+  </div>
+  <fieldset class="temps">
+    <legend>Vous avez combien de temps&nbsp;?</legend>
+    <label><input type="radio" name="temps" id="t30">30&nbsp;s</label>
+    <label><input type="radio" name="temps" id="t2">2&nbsp;min&nbsp;30</label>
+    <label><input type="radio" name="temps" id="t4" checked>4&nbsp;min</label>
+  </fieldset>
+</header>
+
+<ul class="branches">
+  <li>
+    <p class="suite">sur leur serveur</p>
+    <h2>PVE&nbsp;Hub <span class="voyant">Code ouvert</span></h2>
+    <p>Gérer un serveur Proxmox depuis son téléphone. L’assistant IA propose, la personne valide.</p>
+    <p><a href="https://github.com/LBouzac/pvehub">Voir le code de PVE&nbsp;Hub</a></p>
+    <div class="ecran"><img src="images/pvehub-assistant.webp" width="780" height="1264" fetchpriority="high" alt="Conversation avec l’assistant de PVE Hub : il signale qu’une machine n’a pas été sauvegardée depuis 12 jours et affiche un bouton Exécuter pour la sauvegarder."></div>
+  </li>
+  <li>
+    <p class="suite">sur leurs données</p>
+    <h2>LOSINT <span class="voyant">Code public</span></h2>
+    <p>Retrouver ses informations personnelles exposées sur Internet, et suivre leur suppression.</p>
+    <p><a href="https://github.com/LBouzac/LOSINT">Voir le code de LOSINT</a></p>
+    <div class="ecran"><img src="images/losint-suivi.webp" width="800" height="1165" alt="Écran Suivi des suppressions de LOSINT : une page à relancer avec le lien de plainte de la CNIL, une autre à demander."></div>
+  </li>
+  <li>
+    <p class="suite">sur la partie</p>
+    <h2>Kermesse <span class="voyant">En ligne</span></h2>
+    <p>Une trentaine de jeux dans le navigateur. La télé affiche, les téléphones servent de manettes.</p>
+    <p><a href="https://kermesse.site">Jouer sur kermesse.site</a></p>
+    <div class="duo">
+      <div class="ecran"><img src="images/kermesse-tele.webp" width="1120" height="630" alt="Kermesse sur la télé : six lutteurs de sumo dans une arène, avec les scores et un code pour rejoindre la partie."></div>
+      <div class="ecran"><img src="images/kermesse-manette.webp" width="400" height="866" alt="Le téléphone en manette : un joystick et un gros bouton Pousser."></div>
+    </div>
+  </li>
+</ul>
+
+<section class="projet m2">
+  <h2 class="titre"><span>PVE&nbsp;Hub, son serveur dans la poche</span></h2>
+  <div class="texte">
+    <p>Je fais tourner des serveurs Linux chez moi, sous Proxmox. PVE&nbsp;Hub les pilote depuis un téléphone&nbsp;: démarrer une machine, la sauvegarder, ou installer une application parmi environ 600.</p>
+    <p>L’assistant intégré montre chaque commande avant de la lancer, avec la raison. Sans réponse au bout de 15&nbsp;minutes, c’est refusé.</p>
+    <p class="tout">Le chiffrement des notifications suit la RFC&nbsp;8291. Un test compare le résultat à l’exemple officiel de la norme, au caractère près.</p>
+  </div>
+  <div class="trois">
+    <div class="ecran"><img src="images/pvehub-serveur.webp" width="520" height="1125" loading="lazy" alt="État du serveur : 4 machines actives sur 5, processeur à 20 %, mémoire à 25 %."></div>
+    <div class="ecran"><img src="images/pvehub-store.webp" width="520" height="1125" loading="lazy" alt="Le catalogue d’applications à installer, avec la mémoire et le disque demandés par chacune."></div>
+    <div class="ecran"><img src="images/pvehub-journal.webp" width="520" height="1125" loading="lazy" alt="Le journal : une application hors ligne, une machine arrêtée, le rapport du matin."></div>
+  </div>
+  <dl class="plaque tout">
+    <div><dt>Langages</dt><dd>Python pour le serveur, JavaScript pour la page, Swift pour l’iPhone</dd></div>
+    <div><dt>Dépendances</dt><dd>Deux petits paquets Python, plus la bibliothèque d’Anthropic pour Claude</dd></div>
+    <div><dt>Mémoire</dt><dd>64&nbsp;Mo alloués, une trentaine utilisée, dans un conteneur Alpine</dd></div>
+    <div><dt>Assistants</dt><dd>Neuf au choix, dont Claude, Mistral et Ollama en local</dd></div>
+    <div><dt>Application iPhone</dt><dd>En SwiftUI, compilée et envoyée sur TestFlight par GitHub Actions</dd></div>
+    <div><dt>Installation</dt><dd>Une commande à coller, puis des mises à jour en un geste. Licence MIT</dd></div>
+  </dl>
+</section>
+
+<section class="projet m2">
+  <h2 class="titre"><span>LOSINT, retrouver ses traces et les faire effacer</span></h2>
+  <div class="texte">
+    <p>On entre son e-mail, son numéro, son nom et ses pseudos. LOSINT cherche où ils sont exposés et en tire une liste de choses à faire, la plus urgente en premier. L’outil est fait pour ses propres données.</p>
+    <p>La demande de suppression RGPD est déjà rédigée. Au bout de 30&nbsp;jours sans réponse, LOSINT propose de relancer et donne le lien de plainte de la CNIL.</p>
+    <p class="tout">Il passe par les fuites connues, les comptes oubliés, les pages web et le registre des entreprises. Beaucoup de sites bloquent ces vérifications&nbsp;: un compte n’est donc déclaré disparu que si le site a vraiment pu être revérifié.</p>
+  </div>
+  <figure>
+    <div class="ecran"><picture>
+      <source media="(max-width: 599px)" srcset="images/losint-rapport-etroit.webp" width="860" height="886">
+      <img src="images/losint-rapport.webp" width="1280" height="706" loading="lazy" alt="Extrait d’un rapport LOSINT, À faire en priorité : changer deux mots de passe (urgent), se méfier des appels, demander le retrait de deux pages (important), supprimer les comptes inutiles (quand tu peux).">
+    </picture></div>
+    <figcaption>Extrait d’un rapport, avec des données fictives.</figcaption>
+  </figure>
+  <dl class="plaque tout">
+    <div><dt>Langage</dt><dd>Python asynchrone, avec trio et httpx</dd></div>
+    <div><dt>Couverture</dt><dd>Environ 3&nbsp;700&nbsp;sites par pseudo et 120 par e-mail</dd></div>
+    <div><dt>Recherche web</dt><dd>SearXNG, qui tourne en local dans Docker</dd></div>
+    <div><dt>Rapports</dt><dd>Gardés sur sa machine, et chacun comparé au précédent</dd></div>
+    <div><dt>Scan mensuel</dt><dd>Une notification seulement si quelque chose a changé</dd></div>
+    <div><dt>Installation</dt><dd>Une commande sur Proxmox, ou depuis PVE&nbsp;Hub</dd></div>
+  </dl>
+</section>
+
+<section class="projet m2">
+  <h2 class="titre"><span>Kermesse, une télé, des téléphones, une trentaine de jeux</span></h2>
+  <div class="texte">
+    <p>On donne un code à quatre chiffres et tout le monde joue depuis son navigateur. En mode télé, le grand écran montre le jeu et chaque téléphone devient une manette.</p>
+    <p>Il n’y a ni compte, ni cookie, ni publicité. Avec l’application Android, on joue même sans Internet&nbsp;: un téléphone héberge la partie.</p>
+    <p class="tout">Quand un téléphone se verrouille ou perd le réseau, le serveur garde sa place 20&nbsp;secondes. La connexion se refait toute seule, et on retrouve son score et son tour. Dans beaucoup de jeux, des bots peuvent compléter la partie.</p>
+  </div>
+  <ul class="jeux">
+    <li><img src="images/kermesse-lombrics.webp" width="480" height="300" loading="lazy" alt="">Lombrics</li>
+    <li><img src="images/kermesse-curling.webp" width="480" height="300" loading="lazy" alt="">Curling</li>
+    <li><img src="images/kermesse-echecs.webp" width="480" height="300" loading="lazy" alt="">Échecs</li>
+    <li><img src="images/kermesse-billard.webp" width="480" height="300" loading="lazy" alt="">Billard</li>
+    <li><img src="images/kermesse-motos.webp" width="480" height="300" loading="lazy" alt="">Motos</li>
+    <li><img src="images/kermesse-golf.webp" width="480" height="300" loading="lazy" alt="">Golf</li>
+  </ul>
+  <dl class="plaque tout">
+    <div><dt>Temps réel</dt><dd>WebSocket, avec reprise automatique après une coupure</dd></div>
+    <div><dt>Interface</dt><dd>JavaScript sans framework</dd></div>
+    <div><dt>Échecs</dt><dd>Contre l’ordinateur, six niveaux</dd></div>
+    <div><dt>Olympiade</dt><dd>20&nbsp;épreuves, de la natation au bob</dd></div>
+    <div><dt>En groupe</dt><dd>Un seul code pour tous, et on enchaîne les jeux</dd></div>
+    <div><dt>Vie privée</dt><dd>Le pseudo est oublié après la partie, le chat n’est jamais enregistré</dd></div>
+  </dl>
+</section>
+
+<section class="m2">
+  <h2 class="titre"><span>Ce qui revient d’un projet à l’autre</span></h2>
+  <div class="reperes">
+    <div>
+      <h3>La machine propose, la personne décide</h3>
+      <p>L’assistant intégré à PVE&nbsp;Hub demande avant de lancer une commande, et LOSINT avant de suivre une nouvelle piste.</p>
+    </div>
+    <div>
+      <h3>Pas d’alerte pour rien</h3>
+      <p>La notification mensuelle de LOSINT ne part que s’il y a du nouveau. Dans PVE&nbsp;Hub, éteindre une machine soi-même ne déclenche rien.</p>
+    </div>
+    <div>
+      <h3>Chez soi d’abord</h3>
+      <p>PVE&nbsp;Hub et LOSINT s’installent sur son propre serveur. Kermesse n’appelle aucun service extérieur.</p>
+    </div>
+    <div>
+      <h3>Prévoir la panne et la sortie</h3>
+      <p>Si la migration de PVE&nbsp;Hub échoue, l’ancien conteneur redémarre tout seul. La notice va jusqu’à la désinstallation, clé SSH comprise.</p>
+    </div>
+  </div>
+</section>
+
+<section class="m2">
+  <h2 class="titre"><span>En entreprise</span></h2>
+  <div class="postes">
+    <article>
+      <h3>Proges</h3>
+      <p class="doux">Développeur en alternance, Labège<br>Depuis novembre&nbsp;2024</p>
+      <p>Je conçois et développe des fenêtres pour la prochaine version du logiciel, en C# et PostgreSQL. J’ai aussi mis en place des tests unitaires, refait plusieurs parties du site de l’entreprise et développé un CRM interne pour suivre clients et devis.</p>
+    </article>
+    <article>
+      <h3>Anras, DIME Saint-Jean</h3>
+      <p class="doux">Développeur en alternance, Plaisance-du-Touch<br>De juillet&nbsp;2023 à juillet&nbsp;2024</p>
+      <p>J’ai développé un site de suivi des variations d’horaire, de la base de données aux e-mails de notification, en PHP, SQL et JavaScript. J’allais aussi installer et dépanner des logiciels sur les différents sites.</p>
+    </article>
+  </div>
+</section>
+
+<section class="m2">
+  <h2 class="titre"><span>Ce que j’utilise</span></h2>
+  <div class="outils">
+    <div style="--l: 3">
+      <h3>Tous les jours chez Proges</h3>
+      <ul><li class="voyant">C#</li><li class="voyant">PostgreSQL</li></ul>
+    </div>
+    <div style="--l: 9">
+      <h3>Dans mes projets</h3>
+      <ul class="blanc"><li class="voyant">Python</li><li class="voyant">JavaScript</li><li class="voyant">HTML et CSS</li><li class="voyant">Swift</li><li class="voyant">Shell</li><li class="voyant">Linux</li><li class="voyant">Proxmox</li><li class="voyant">Docker</li><li class="voyant">GitHub Actions</li></ul>
+    </div>
+    <div style="--l: 6">
+      <h3>Vus en formation ou en alternance</h3>
+      <ul class="blanc"><li class="voyant">Java</li><li class="voyant">Kotlin</li><li class="voyant">PHP</li><li class="voyant">Angular</li><li class="voyant">TypeScript</li><li class="voyant">MySQL</li><li class="voyant">UML</li></ul>
+    </div>
+    <div style="--l: 4">
+      <h3>Pour aller plus vite</h3>
+      <ul class="blanc"><li class="voyant">Claude</li><li class="voyant">Claude Code</li><li class="voyant">Hermes Agent</li></ul>
+    </div>
+    <div style="--l: 2">
+      <h3>J’apprends</h3>
+      <ul class="ambre"><li class="voyant">Rust</li></ul>
+    </div>
+  </div>
+</section>
+
+<section class="m2">
+  <h2 class="titre"><span>Formation</span></h2>
+  <dl class="formation">
+    <div><dt>2025 à 2027</dt><dd><strong>Master Informatique</strong>, IPI Toulouse</dd></div>
+    <div><dt>2024 à 2025</dt><dd><strong>Bachelor CDAN</strong>, IPI Toulouse</dd></div>
+    <div><dt>2022 à 2024</dt><dd><strong>BTS SIO option SLAM</strong>, Institut Limayrac, Toulouse</dd></div>
+    <div><dt>2019 à 2022</dt><dd><strong>Bac pro Systèmes Numériques option RISC</strong>, Lycée Jules Fil, Carcassonne</dd></div>
+    <div><dt>Langues</dt><dd>Français natif, anglais B2, italien A1</dd></div>
+  </dl>
+</section>
+
+<section class="contact">
+  <h2 class="titre"><span>Me joindre</span></h2>
+  <p class="adresse"><a href="mailto:bouzacludovic@gmail.com">bouzacludovic@gmail.com</a></p>
+  <ul class="liens">
+    <li><a href="https://www.linkedin.com/in/ludovic-bouzac/">LinkedIn</a></li>
+    <li><a href="https://github.com/LBouzac">GitHub</a></li>
+  </ul>
+  <p>À Toulouse, permis B et véhicule.</p>
+</section>
+
+</main>
+
+<footer>
+  <p>Page en HTML et CSS, sans JavaScript, sans cookie et sans service extérieur. La police est la B612, conçue pour les écrans de cockpit avec l’ENAC et l’université de Toulouse. Les captures montrent des données de démonstration.</p>
+</footer>
+</body>
+</html>
