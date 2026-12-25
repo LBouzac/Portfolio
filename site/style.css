@@ -48,21 +48,6 @@ h1 { margin: 10px 0 18px; font-size: clamp(3.1rem, 11.4vw, 7.4rem); font-weight:
 .reseau.etroit { stroke-width: 6; }
 .etroit .commits { stroke-width: 3; }
 
-/* Le lecteur choisit la longueur de la page. Sans :has(), tout reste affiché et le sélecteur disparaît. */
-.temps { min-width: 0; margin-top: 18px; padding: 0; border: 0; }
-.temps legend { padding: 0 0 8px; color: var(--doux); font-size: .9375rem; }
-.temps label {
-  position: relative; float: left; display: flex; align-items: center; height: 44px; padding: 0 18px;
-  border: solid var(--bord); border-width: 1px 0; background: var(--carte); font-weight: 600; cursor: pointer; touch-action: manipulation;
-}
-.temps label:first-of-type { border-left-width: 1px; border-radius: 12px 0 0 12px; }
-.temps label:last-of-type { border-right-width: 1px; border-radius: 0 12px 12px 0; }
-.temps input { position: absolute; opacity: 0; }
-.temps label:has(:checked) { border-color: var(--vert); border-radius: 12px; background: var(--vert); color: var(--fond); }
-.temps label:has(:focus-visible) { outline: 3px solid var(--texte); outline-offset: 3px; z-index: 1; }
-main:has(#t30:checked) :is(.m2, .tout), main:has(#t2:checked) .tout { display: none; }
-@supports not selector(:has(*)) { .temps { display: none; } }
-
 /* Les cartes des projets, au bout de leur branche */
 .branches { display: grid; gap: 52px; }
 .branches > li { position: relative; padding: 24px 24px 0; border-radius: 26px; background: var(--c); color: var(--fond); }
@@ -90,8 +75,6 @@ main:has(#t30:checked) :is(.m2, .tout), main:has(#t2:checked) .tout { display: n
 /* Le tronc : une ligne blanche, un commit par partie */
 .tronc { position: relative; margin-top: 64px; padding-left: var(--marge); }
 .tronc > section:not(.contact)::after { content: ""; position: absolute; left: calc(var(--marge) * -1 + 4px); top: 0; bottom: 0; width: var(--trait); background: var(--texte); }
-main:has(#t30:checked) .tronc { padding-left: 0; }
-main:has(#t30:checked) .contact::before { display: none; }
 .tronc > section { position: relative; padding-bottom: clamp(72px, 9vw, 120px); }
 .entete { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 24px; margin-bottom: clamp(24px, 3vw, 38px); }
 .entete code { color: var(--doux); font-size: .9375rem; }
@@ -205,8 +188,8 @@ footer { padding-block: 48px; color: var(--doux); font-size: .9375rem; }
 @media (min-width: 1100px) { .competences li { min-width: 11.4rem; } }
 
 @media (prefers-reduced-motion: no-preference) {
-  a, .temps label { transition: transform .12s ease-out; }
-  a:active, .temps label:active { transform: scale(.96); }
+  a { transition: transform .12s ease-out; }
+  a:active { transform: scale(.96); }
   /* survoler un projet éteint les autres branches */
   .reseau path, .commits { transition: opacity .2s ease-out; }
   .vitrine .ecran { transition: transform .35s cubic-bezier(.16, 1, .3, 1); }
@@ -231,10 +214,10 @@ footer { padding-block: 48px; color: var(--doux); font-size: .9375rem; }
 @media (hover: hover) {
   main:has(.branches .bleu:hover) .reseau path:not(.bleu), main:has(.branches .violet:hover) .reseau path:not(.violet), main:has(.branches .jaune:hover) .reseau path:not(.jaune) { opacity: .22; }
 }
-@media (forced-colors: active) { .temps input { position: static; margin-right: 8px; opacity: 1; } .branches > li, .plaque { border: 1px solid; } }
+@media (forced-colors: active) { .branches > li, .plaque { border: 1px solid; } }
 @media print {
   :root { --fond: #fff; --carte: #f3f5f7; --texte: #111; --doux: #444; }
-  .temps, .reseau, .fusion, .actions .detail { display: none !important; }
+  .reseau, .fusion, .actions .detail { display: none !important; }
   .tronc ::before, .tronc ::after, .icone { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
   .icone { background: #0d1117; }
   .accueil { padding-bottom: 30px; }

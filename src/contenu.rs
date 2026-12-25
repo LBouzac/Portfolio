@@ -70,7 +70,6 @@ pub struct Projet {
     pub lien: (&'static str, &'static str),
     pub ecrans: &'static [Image],
     pub titre: &'static str,
-    /// Le dernier paragraphe n’apparaît que dans la version de 4 min.
     pub texte: [&'static str; 3],
     pub detail: Detail,
     pub plaque: [(&'static str, &'static str); 6],

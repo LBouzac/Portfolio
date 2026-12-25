@@ -72,13 +72,6 @@ fn accueil() -> Html {
             p.accroche { (t(ACCROCHE)) }
             p.situation { (t(SITUATION)) br; (t(RECHERCHE.0)) " " strong { (t(RECHERCHE.1)) } "." }
             (liens(true))
-            // `m2` et `tout` (style.css) masquent des blocs selon la durée cochée
-            fieldset.temps {
-                legend { (t("Vous avez combien de temps~?")) }
-                @for (id, duree) in [("t30", "30~s"), ("t2", "2~min~30"), ("t4", "4~min")] {
-                    label { input type="radio" name="temps" id=(id) checked[id == "t4"]; (t(duree)) }
-                }
-            }
         }
     }
 }
@@ -138,7 +131,7 @@ fn titre(texte: &str) -> Html {
 
 fn section(nom: &str, commande: &str, corps: Html) -> Html {
     html! {
-        section.m2 {
+        section {
             div.entete { (titre(nom)) code aria-hidden="true" { "$ " (commande) } }
             (corps)
         }
@@ -169,7 +162,7 @@ fn branche(p: &Projet) -> Html {
             p { (p.resume) }
             div.actions {
                 a.bouton href=(p.lien.1) { (t(p.lien.0)) }
-                a.detail.m2 href={ "#" (p.ancre) } { (t(p.nom)) " en détail" }
+                a.detail href={ "#" (p.ancre) } { (t(p.nom)) " en détail" }
             }
             div.vitrine { @for i in p.ecrans { (ecran(i, false)) } }
         }
@@ -177,13 +170,11 @@ fn branche(p: &Projet) -> Html {
 }
 
 fn projet(p: &Projet) -> Html {
-    let [debut @ .., fin] = p.texte;
     html! {
-        section id=(p.ancre) class={ "projet m2 " (p.couleur) } {
+        section id=(p.ancre) class={ "projet " (p.couleur) } {
             (titre(p.titre))
             div.texte {
-                @for x in debut { p { (t(x)) } }
-                p.tout { (t(fin)) }
+                @for x in p.texte { p { (t(x)) } }
             }
             @match &p.detail {
                 Detail::Telephones(images) => div.trois { @for i in images { (ecran(i, true)) } },
@@ -202,7 +193,7 @@ fn projet(p: &Projet) -> Html {
                     }
                 },
             }
-            dl.plaque.tout { (definitions(&p.plaque)) }
+            dl.plaque { (definitions(&p.plaque)) }
         }
     }
 }
@@ -272,7 +263,7 @@ fn contact() -> Html {
             (fusion())
             p.pousser aria-hidden="true" { "$ git push origin la-suite" }
             (titre("Me joindre"))
-            p.m2 { (DISPONIBILITE) }
+            p { (DISPONIBILITE) }
             p.adresse { (adresse()) }
             (liens(false))
             p { (LIEU) }
